@@ -1,0 +1,73 @@
+local opcion = {
+PIEDRA = 1,
+PAPEL = 2,
+TIJERAS = 3
+}
+
+local Estados = {
+    ELIGIENDO = 1,
+    WIN = 2,
+    LOSE= 3,
+    DRAW = 4
+}
+
+local opcionJugador = nil
+local opcionMaquina = nil
+local estado = Estados.ELIGIENDO
+
+function randomOption()
+    return love.math.random(1, 3)
+end
+
+function battle(jugador,maquina)
+
+        if jugador == maquina then
+            return Estados.DRAW
+         end
+
+        if jugador == opcion.PAPEL and maquina == opcion.TIJERAS then
+            return Estados.WIN
+        elseif jugador == opcion.PIEDRA and maquina == opcion.TIJERAS then
+            return Estados.WIN
+        elseif jugador == opcion.TIJERAS and maquina == opcion.TIJERAS then
+            return Estados.WIN
+        end 
+
+        return Estados.LOSE
+end
+
+function love.draw()
+    if estado == Estados.ELIGIENDO then
+        love.graphics.print("Eligiendo", 400, 300)
+    elseif estado == Estados.DRAW then
+        love.graphics.print("Draw", 400, 300)
+    elseif estado == Estados.WIN then
+        love.graphics.print("Win", 400, 300)
+    elseif estado == Estados.LOSE then
+        love.graphics.print("Lose", 400, 300)
+    end
+
+    if opcionJugador ~= nil then
+        love.graphics.print("opcion jugador: " .. opcionJugador, 0, 0)
+    end
+
+    if opcionJugador ~= nil then
+        love.graphics.print("opcion maquina: " .. opcionMaquina, 0, 50)
+    end
+end
+
+function playOption(jugador)
+     opcionJugador = jugador
+     opcionMaquina = randomOption()
+     estado = battle(opcionJugador, opcionMaquina)
+end
+
+function love.keypressed(key)
+    if key == "q" then
+        playOption(opcion.PIEDRA)
+    elseif key == "w" then
+        playOption(opcion.PAPEL)
+    elseif key == "e" then
+        playOption(opcion.TIJERAS)
+    end
+end
