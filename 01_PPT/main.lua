@@ -71,3 +71,9 @@ function love.keypressed(key)
         playOption(opcion.TIJERAS)
     end
 end
+
+function col(x, y, xx, yy, w, h)
+    return x >= xx and y >= yy and x <= xx + w and y <= yy + h
+end
+
+print(col(8, 2, 1, 2, 5, 5))
