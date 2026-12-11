@@ -1,3 +1,12 @@
+--[Incio del codigo]--
+
+--[ Se cambia el color del fondo]--
+love.graphics.setBackgroundColor(0.1, 0.1, 0.15) -- Esto debe ir al principio del codigo.
+
+--[ Se cambia la fuerte de texto]--
+Caveat = love.graphics.newFont("assets/fonts/Caveat.ttf", 32) -- Estoy tambien.
+love.graphics.setFont(Caveat) -- No me gusta el nombre de mi fuente de texto. 
+
 local opcion = {
 PIEDRA = 1,
 PAPEL = 2,
