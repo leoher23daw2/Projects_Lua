@@ -1,12 +1,26 @@
---[Incio del codigo]--
+--[[ Incio del codigo ]]
 
---[ Se cambia el color del fondo]--
+--[[ Se cambia el color del fondo ]]
 love.graphics.setBackgroundColor(0.1, 0.1, 0.15) -- Esto debe ir al principio del codigo.
 
---[ Se cambia la fuerte de texto]--
+--[[ Se cambia la fuerte de texto ]]
 Caveat = love.graphics.newFont("assets/fonts/Caveat.ttf", 32) -- Estoy tambien.
 love.graphics.setFont(Caveat) -- No me gusta el nombre de mi fuente de texto. 
 
+--[[ Carga las imagenes ]]
+function love.load()
+    Papel_I = love.graphics.newImage("assets/images/Papel.png")
+    Piedra_I = love.graphics.newImage("assets/images/Piedra.png")
+    Tijeras_I = love.graphics.newImage("assets/images/Tijeras.png")
+end
+
+--[[ Dibuja las imagenes ]]
+function love.draw()
+    love.graphics.draw(Papel_I, 400, 300)
+    
+end
+
+-- [[ AQUI EMPIEZA EL CODIGO ]]
 local opcion = {
 PIEDRA = 1,
 PAPEL = 2,
