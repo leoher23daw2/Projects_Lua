@@ -14,11 +14,6 @@ function love.load()
     Tijeras_I = love.graphics.newImage("assets/images/Tijeras.png")
 end
 
---[[ Dibuja las imagenes ]]
-function love.draw()
-    love.graphics.draw(Papel_I, 400, 300)
-    
-end
 
 -- [[ AQUI EMPIEZA EL CODIGO ]]
 local opcion = {
@@ -77,6 +72,11 @@ function love.draw()
     if opcionJugador ~= nil then
         love.graphics.print("opcion maquina: " .. opcionMaquina, 0, 50)
     end
+
+    --[[ Dibuja las imagenes en la pantalla ]]
+
+    -- love.graphics.draw(Papel_I, 0, 70, 0, 1, 2, 0, 0) -- 
+     love.graphics.draw(Papel_I, 0, 0, 0, 0.1, 0.1, 0, 0)
 end
 
 function playOption(jugador)
