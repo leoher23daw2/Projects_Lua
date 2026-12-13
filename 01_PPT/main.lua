@@ -76,7 +76,9 @@ function love.draw()
     --[[ Dibuja las imagenes en la pantalla ]]
 
     -- love.graphics.draw(Papel_I, 0, 70, 0, 1, 2, 0, 0) -- 
-     love.graphics.draw(Papel_I, 0, 0, 0, 0.1, 0.1, 0, 0)
+     love.graphics.draw(Papel_I, 100, 100, 0, 0.2, 0.2, 0, 0)
+     love.graphics.draw(Piedra_I, 300, 100, 0, 0.2, 0.2, 0, 0)
+     love.graphics.draw(Tijeras_I, 500, 100, 0, 0.2, 0.2, 0, 0)
 end
 
 function playOption(jugador)
